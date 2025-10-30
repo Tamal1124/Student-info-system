@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Student Information Form</title>
+  <style>
+    #displayData {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      width: fit-content;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+
+<body>
+  <form id="studentForm">
+    <label for="age">Age:</label><br>
+    <input type="number" id="age" name="age" required><br><br>
+
+    <label>Gender:</label><br>
+    <input type="radio" id="male" name="gender" value="Male">
+    <label for="male">Male</label><br>
+    <input type="radio" id="female" name="gender" value="Female">
+    <label for="female">Female</label><br>
+    <input type="radio" id="other" name="gender" value="Other">
+    <label for="other">Other</label><br><br>
+
+    <label for="class">Class:</label><br>
+    <input type="text" id="class" name="class" required><br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+
+  <!-- Section to display submitted data -->
+  <div id="displayData"></div>
+
+  <script>
+    const form = document.getElementById('studentForm');
+    const displayDiv = document.getElementById('displayData');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // prevent page reload
+
+      const age = document.getElementById('age').value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value || 'Not selected';
+      const studentClass = document.getElementById('class').value;
+      const email = document.getElementById('email').value;
+
+      // Display data in the div
+      displayDiv.innerHTML = `
+        <h3>Submitted Student Information:</h3>
+        <p><strong>Age:</strong> ${age}</p>
+        <p><strong>Gender:</strong> ${gender}</p>
+        <p><strong>Class:</strong> ${studentClass}</p>
+        <p><strong>Email:</strong> ${email}</p>
+      `;
+    });
+  </script>
+</body>
+
+</html>
